@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+	color-scheme: light;
+	--bg-start: #fff4eb;
+	--bg-end: #fffaf5;
+	--surface: rgba(255, 248, 241, 0.74);
+	--surface-strong: rgba(255, 248, 241, 0.92);
+	--border: rgba(194, 140, 102, 0.2);
+	--text: #0f172a;
+	--muted: #7c6658;
+	--primary: #d9773f;
+	--primary-strong: #9a5d3f;
+	--accent: #f59e0b;
+	--shadow: 0 24px 80px rgba(114, 73, 42, 0.12);
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg-start: #1a120d;
+	--bg-end: #2a1c14;
+	--surface: rgba(56, 37, 29, 0.58);
+	--surface-strong: rgba(56, 37, 29, 0.84);
+	--border: rgba(227, 171, 132, 0.14);
+	--text: #fff3ea;
+	--muted: #d0b3a1;
+	--primary: #f1a66b;
+	--primary-strong: #b97950;
+	--accent: #eab308;
+	--shadow: 0 30px 90px rgba(0, 0, 0, 0.38);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	min-height: 100vh;
+	margin: 0;
+	font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+	color: var(--text);
+	background:
+		radial-gradient(circle at 15% 15%, rgba(249, 168, 37, 0.22), transparent 28%),
+		radial-gradient(circle at 82% 14%, rgba(194, 106, 54, 0.16), transparent 24%),
+		radial-gradient(circle at 50% 92%, rgba(146, 84, 42, 0.1), transparent 26%),
+		linear-gradient(180deg, var(--bg-start), var(--bg-end));
+	position: relative;
+	overflow-x: hidden;
+}
+
+body::before,
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: -1;
+}
+
+body::before {
+	background:
+		radial-gradient(circle at 20% 20%, rgba(249, 168, 37, 0.16), transparent 0 28%),
+		radial-gradient(circle at 78% 10%, rgba(194, 106, 54, 0.14), transparent 0 24%),
+		radial-gradient(circle at 80% 80%, rgba(146, 84, 42, 0.08), transparent 0 26%);
+	filter: blur(18px);
+}
+
+body::after {
+	opacity: 0.2;
+	background-image:
+		linear-gradient(rgba(194, 140, 102, 0.08) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(194, 140, 102, 0.08) 1px, transparent 1px);
+	background-size: 44px 44px;
+	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.62), transparent 92%);
+}
+
+#root {
+	min-height: 100vh;
+}
+
+::selection {
+	background: rgba(217, 119, 63, 0.34);
+	color: white;
+}
+
+.glass-panel {
+	border: 1px solid var(--border);
+	background: var(--surface);
+	backdrop-filter: blur(22px);
+	box-shadow: var(--shadow);
+}
+
+.glass-panel-strong {
+	border: 1px solid var(--border);
+	background: var(--surface-strong);
+	backdrop-filter: blur(22px);
+	box-shadow: var(--shadow);
+}
+
+.skeleton-shimmer {
+	background: linear-gradient(110deg, rgba(194, 140, 102, 0.12) 8%, rgba(217, 119, 63, 0.26) 18%, rgba(194, 140, 102, 0.12) 33%);
+	background-size: 200% 100%;
+	animation: shimmer 1.6s linear infinite;
+}
+
+.ambient-orb {
+	position: absolute;
+	border-radius: 9999px;
+	filter: blur(20px);
+	opacity: 0.75;
+	pointer-events: none;
+}
+
+.ambient-orb-blue {
+	background: radial-gradient(circle, rgba(249, 168, 37, 0.32), transparent 72%);
+}
+
+.ambient-orb-violet {
+	background: radial-gradient(circle, rgba(194, 106, 54, 0.26), transparent 72%);
+}
+
+.ambient-orb-cyan {
+	background: radial-gradient(circle, rgba(146, 84, 42, 0.22), transparent 72%);
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
