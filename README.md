@@ -17,57 +17,74 @@ If you are developing a production application, we recommend updating the config
 
 ```js
 export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+  # Random Users UI
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+  A modern, responsive React + TypeScript app that fetches and displays random user profiles from the Free API.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+  Live data source
+  - API: https://api.freeapi.app/api/v1/public/randomusers
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+  Core features
+  - Responsive profile cards: picture, full name, email, phone, gender, country, age
+  - Loading skeletons while fetching
+  - Error handling with retry
+  - Favorites/bookmarks persisted to `localStorage` (toasts are deduplicated)
+  - Modal with full user details
+  - Load-more pagination
+  - Dark / Light theme toggle (preference persisted)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+  Tech stack
+  - React 19 + TypeScript
+  - Vite
+  - Tailwind CSS
+  - Framer Motion
+  - Lucide React (icons)
+  - react-hot-toast
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+  Getting started
+
+  Prerequisites: Node 18+ and npm
+
+  Install dependencies:
+
+  ```bash
+  npm install
+  ```
+
+  Run dev server:
+
+  ```bash
+  npm run dev
+  ```
+
+  Build for production:
+
+  ```bash
+  npm run build
+  ```
+
+  Preview production build:
+
+  ```bash
+  npm run preview
+  ```
+
+  Key files
+  - [src/pages/RandomUsersPage.tsx](src/pages/RandomUsersPage.tsx) — main page and layout
+  - [src/components/UserCard.tsx](src/components/UserCard.tsx) — profile card component
+  - [src/components/UserModal.tsx](src/components/UserModal.tsx) — modal for full details
+  - [src/components/UserSkeleton.tsx](src/components/UserSkeleton.tsx) — loading skeleton
+  - [src/hooks/useRandomUsers.ts](src/hooks/useRandomUsers.ts) — data fetching + paging
+  - [src/utils/randomUsers.ts](src/utils/randomUsers.ts) — API types and normalization
+  - [src/utils/theme.ts](src/utils/theme.ts) — theme persistence and toggling
+  - [src/index.css](src/index.css) — Tailwind + custom CSS variables and glass styles
+
+  Notes
+  - Favorites are stored under the `random-users-ui-favorites` key in `localStorage`.
+  - The current build intentionally removes client-side search and filtering UI (simplified hero/overview).
+
+  Contributing
+  - Open an issue or create a PR. Run `npm run build` before submitting changes.
+
+  License
+  - MIT (add a `LICENSE` file if you want to publish)
